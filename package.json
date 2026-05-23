@@ -1,0 +1,17 @@
+{
+  "name": "digital-independence",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "node server/server.js",
+    "seed:db": "cd server && node src/db/seed.js",
+    "setup": "cd server && npm ci && cd ../client && npm ci"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

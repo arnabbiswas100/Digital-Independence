@@ -1,0 +1,31 @@
+/* responsive.css — Mobile breakpoints */
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .sidebar-overlay { display: block; }
+
+  .site-sidebar {
+    position: fixed;
+    left: calc(-1 * var(--sidebar-w));
+    top: 0;
+    height: 100vh;
+    z-index: var(--z-sidebar);
+    transition: left .35s cubic-bezier(.4,0,.2,1);
+    border-right-color: var(--cyan);
+    box-shadow: 4px 0 40px rgba(0,0,0,.8);
+    padding-top: 60px;
+  }
+  .site-sidebar.open { left: 0; }
+
+  .site-main { padding: 12px 9px; }
+  .header-right .stat-pill { display: none; }
+
+  .login-glass { padding: 28px 20px; }
+}
+
+@media (max-width: 480px) {
+  .gbar-label { display: none; }
+  .card-hdr { padding: 12px 12px 9px; }
+  .card-body-inner { padding: 10px 12px 12px; }
+  .modal-box { padding: 20px 16px; }
+}

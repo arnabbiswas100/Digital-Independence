@@ -1,0 +1,183 @@
+/* animations.css — All keyframes and animation classes */
+
+/* ── Scanlines ── */
+@keyframes scanMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100px; }
+}
+
+/* ── Glitch effect ── */
+@keyframes glitch1 {
+  0%, 94%, 100% { transform: translate(0); opacity: 0; }
+  95% { transform: translate(-3px, 1px); opacity: .8; }
+  97% { transform: translate(3px, -1px); opacity: .8; }
+}
+@keyframes glitch2 {
+  0%, 92%, 100% { transform: translate(0); opacity: 0; }
+  93% { transform: translate(3px, 2px); opacity: .8; }
+  96% { transform: translate(-3px, -1px); opacity: .8; }
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.glitch-text::before {
+  color: var(--pink);
+  text-shadow: 2px 0 var(--pink);
+  animation: glitch1 4s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+}
+.glitch-text::after {
+  color: var(--cyan);
+  text-shadow: -2px 0 var(--cyan);
+  animation: glitch2 4s infinite;
+  clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+}
+
+/* ── Typing cursor ── */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.typing-cursor {
+  border-right: 2px solid var(--cyan);
+  animation: cursorBlink .7s step-end infinite;
+}
+
+/* ── Pulse animations ── */
+@keyframes pillPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(0,245,255,0); }
+  50% { box-shadow: 0 0 12px rgba(0,245,255,.2); }
+}
+@keyframes navGlow {
+  0%, 100% { box-shadow: none; }
+  50% { box-shadow: inset 0 0 20px rgba(0,245,255,.06); }
+}
+@keyframes dotBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .2; }
+}
+
+/* ── Card entry ── */
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card-animate {
+  animation: cardFadeIn .5s ease forwards;
+  opacity: 0;
+}
+
+/* ── Progress bar shimmer ── */
+@keyframes barShimmer {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* ── Login page ── */
+@keyframes loginSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.login-enter {
+  animation: loginSlideUp .6s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(.97); }
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: floatOrb 12s ease-in-out infinite;
+}
+.orb-1 { width: 400px; height: 400px; background: rgba(0,245,255,.06); top: -100px; left: -100px; animation-delay: 0s; }
+.orb-2 { width: 300px; height: 300px; background: rgba(191,0,255,.05); bottom: -80px; right: -80px; animation-delay: -4s; }
+.orb-3 { width: 250px; height: 250px; background: rgba(0,255,136,.04); top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: -8s; }
+
+/* ── Checkbox ripple ── */
+@keyframes checkRipple {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,245,255,.4); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(0,245,255,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,245,255,0); }
+}
+.item-check:checked { animation: checkRipple .35s ease-out; }
+
+/* ── Loading screen ── */
+@keyframes spinnerRotate {
+  to { transform: rotate(360deg); }
+}
+@keyframes loadingPulse {
+  0%, 100% { opacity: .4; }
+  50% { opacity: 1; }
+}
+@keyframes loadingFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; pointer-events: none; }
+}
+.loading-spinner {
+  width: 48px; height: 48px;
+  border: 3px solid var(--border);
+  border-top-color: var(--cyan);
+  border-radius: 50%;
+  animation: spinnerRotate .9s linear infinite;
+}
+.loading-text {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .75rem;
+  color: var(--cyan);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+/* ── Toast slide up ── */
+@keyframes toastIn {
+  from { transform: translateY(65px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes toastOut {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(65px); opacity: 0; }
+}
+
+/* ── Shooting stars ── */
+@keyframes shootingStar {
+  0% { opacity: 0; transform: scaleX(0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+/* ── Nav active slide indicator ── */
+@keyframes navActivePulse {
+  0%, 100% { opacity: .7; }
+  50% { opacity: 1; box-shadow: 0 0 12px var(--cyan); }
+}
+.nav-item.active::after {
+  animation: navActivePulse 2s ease-in-out infinite;
+}
+
+/* ── Hover lift ── */
+.hover-lift {
+  transition: transform var(--t-base);
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* ── Neon text ── */
+.neon-cyan { text-shadow: 0 0 10px var(--cyan), 0 0 20px rgba(0,245,255,.4); }
+.neon-pink { text-shadow: 0 0 10px var(--pink), 0 0 20px rgba(255,0,144,.4); }

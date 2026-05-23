@@ -1,0 +1,123 @@
+/* layout.css */
+
+/* App Root */
+#root {
+  min-height: 100vh;
+}
+
+/* Scanline overlay */
+.scanlines::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.025) 2px,
+    rgba(0, 0, 0, 0.025) 4px
+  );
+  pointer-events: none;
+  z-index: var(--z-scanlines);
+  animation: scanMove 10s linear infinite;
+}
+
+/* Particle canvas */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Main layout wrapper */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  z-index: var(--z-base);
+}
+
+/* ── Header ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: linear-gradient(180deg, rgba(2, 11, 24, 0.98), rgba(2, 11, 24, 0.93));
+  border-bottom: 1px solid var(--border-bright);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 15px 26px 14px;
+  box-shadow: 0 0 40px rgba(0, 245, 255, 0.05);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.header-left {
+  flex: 1;
+  min-width: 200px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── Body / Sidebar / Main ── */
+.body-area {
+  display: flex;
+  flex: 1;
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: var(--z-overlay);
+  backdrop-filter: blur(4px);
+}
+
+.site-sidebar {
+  width: var(--sidebar-w);
+  background: linear-gradient(180deg, rgba(6, 21, 36, 0.97), rgba(4, 14, 26, 0.97));
+  border-right: 1px solid var(--border);
+  padding: 14px 0 20px;
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100vh - var(--header-h));
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.site-main {
+  flex: 1;
+  padding: 22px 18px;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* ── Login Layout ── */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-card {
+  position: relative;
+  z-index: 10;
+  width: min(420px, 94vw);
+}
